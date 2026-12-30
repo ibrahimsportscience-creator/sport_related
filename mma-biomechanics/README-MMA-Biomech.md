@@ -29,15 +29,46 @@ Could biomechanics tell us whether a kick, chop or grapple is executed at a begi
 
 Silhouette scores were low (about 0.14 to 0.15), so the clusters overlap heavily and do not form distinct groups. They still partly followed skill level, most clearly for chops: one cluster held 81% of advanced chops and another held 66% of beginner chops.
 
-### Classification
+### Random Forest Classification
 
-| Technique | CV macro F1 (grid search) | CV macro F1 (randomised search) | Test macro F1 | Test accuracy | Beginner recall |
-|---|---|---|---|---|---|
-| Kick | 0.872 | 0.882 | 0.90 | 0.92 | 0.79 |
-| Chop | 0.880 | 0.890 | 0.88 | 0.91 | 0.70 |
-| Grapple | 0.864 | 0.877 | 0.87 | 0.89 | 0.79 |
+Test set results:
  
-Intermediate techniques were identified most reliably. Beginners were the hardest to identify, particularly for chops.
+```text
+Kick
+               precision    recall  f1-score
+ 
+      Advanced      0.93      0.85      0.89
+      Beginner      1.00      0.79      0.89
+  Intermediate      0.91      0.98      0.94
+ 
+      accuracy                          0.92
+     macro avg      0.95      0.87      0.90
+  weighted avg      0.93      0.92      0.92
+ 
+Chop
+               precision    recall  f1-score
+ 
+      Advanced      0.88      0.91      0.90
+      Beginner      0.96      0.70      0.81
+  Intermediate      0.92      0.95      0.94
+ 
+      accuracy                          0.91
+     macro avg      0.92      0.86      0.88
+  weighted avg      0.92      0.91      0.91
+ 
+Grapple
+               precision    recall  f1-score
+ 
+      Advanced      0.89      0.81      0.85
+      Beginner      0.88      0.79      0.83
+  Intermediate      0.89      0.94      0.92
+ 
+      accuracy                          0.89
+     macro avg      0.89      0.85      0.87
+  weighted avg      0.89      0.89      0.89
+```
+
+**Precision** is the proportion of positive predictions that were true positives. **Recall** is the proportion of positives the model was able to identify correctly. **F1 scores** combines both precision and recall into a single value and is used when there are imbalance classes within the dataset. In this way we are giving similar importance to false positives and false negatives. Hence, the most important evaluation metric in this model was the 'f1_macro' score, where f1 scores for each class is calculated independently by taking their unweighted mean - giving all classes equal weight. Finally, **accuracy** is the proportion of data points that were correctly organised. 
 
 ## Coach report
 
